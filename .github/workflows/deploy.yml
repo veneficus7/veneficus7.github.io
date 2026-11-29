@@ -1,0 +1,50 @@
+# Checks the site, then deploys it to GitHub Pages.
+# Pages source must be set to "GitHub Actions" (Settings → Pages → Build and deployment → Source).
+name: Check and deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:          # pull requests are checked, never deployed
+  workflow_dispatch:     # lets me rerun it by hand from the Actions tab
+
+permissions:
+  contents: read
+
+# One deploy at a time; a newer push doesn't cancel a deploy that is already running.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Check links, alt text, sections and private info
+        run: python3 scripts/check_site.py
+
+  deploy:
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write       # to publish the site
+      id-token: write    # to prove the deploy comes from this repository
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+      - name: Upload site files
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: "."
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

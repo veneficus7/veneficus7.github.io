@@ -1,0 +1,454 @@
+/*
+ * One stylesheet for the whole site.
+ * The look follows my own site, veneficus.dev: a pink checked wallpaper, cream windows with a
+ * hard outline, pixel type for titles and a plain sans-serif for reading.
+ * Change colours here, in :root, never in the rules below.
+ */
+
+:root {
+  --bg: #f2cfc8;          /* wallpaper */
+  --dither: #e9bfb7;      /* wallpaper's second colour, for the check */
+  --panel: #fbf4ea;       /* a window */
+  --well: #fffaf2;        /* an inset inside a window */
+  --ink: #1c1410;         /* main text, outlines */
+  --ink-2: #4a3d33;       /* secondary text */
+  --mute: #66574b;        /* least important text (passes AA on --panel and --well) */
+  --line: #dccdbd;        /* quiet dividers */
+  --ember: #c4400c;       /* hover and focus */
+  --go: #a7e0d3;          /* the main action */
+  --win-shadow: 0 14px 34px rgb(96 40 40 / 0.26);
+
+  --font-pixel: "Silkscreen", ui-monospace, monospace;
+  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+
+  --gap: 16px;
+  --gutter: 16px;
+  --menubar-h: 52px;
+  --radius: 5px;
+}
+
+@media (min-width: 640px) {
+  :root { --gutter: 24px; }
+}
+
+@media (min-width: 960px) {
+  :root { --gutter: 32px; --gap: 20px; }
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  background-color: var(--bg);
+  background-image: conic-gradient(var(--dither) 25%, transparent 0 50%, var(--dither) 0 75%, transparent 0);
+  background-size: 4px 4px;
+  color: var(--ink);
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--menubar-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font: 400 16px/1.6 var(--font-sans);
+  overflow-wrap: break-word;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover { color: var(--ember); text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--ember);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+h1, h2, h3 { margin: 0; line-height: 1.25; }
+
+p { margin: 0 0 0.75em; }
+p:last-child { margin-bottom: 0; }
+
+ul, ol { margin: 0; padding: 0; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -100px;
+  z-index: 100;
+  padding: 8px 14px;
+  background: var(--go);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+.skip-link:focus { top: 8px; }
+
+/* ---------- Menu bar ---------- */
+
+.menubar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  min-height: var(--menubar-h);
+  padding: 8px var(--gutter);
+  background: var(--panel);
+  border-bottom: 2px solid var(--ink);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 400 15px/1 var(--font-pixel);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand img { width: 22px; height: 22px; image-rendering: pixelated; }
+
+.menubar ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+}
+
+.menubar nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 10px;
+  background: var(--well);
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  font: 400 12px/1 var(--font-pixel);
+  text-decoration: none;
+}
+
+.menubar nav a:hover { background: var(--go); color: var(--ink); }
+
+/* On a phone the menu wraps to two rows, so it scrolls away instead of covering the screen. */
+@media (max-width: 639px) {
+  html { scroll-padding-top: 12px; }
+  .menubar { position: static; }
+  .menubar nav a { padding: 0 8px; font-size: 11px; }
+}
+
+/* ---------- Layout ---------- */
+
+.desk {
+  display: grid;
+  gap: var(--gap);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--gap) var(--gutter) 0;
+}
+
+main { display: grid; gap: var(--gap); min-width: 0; }
+main:focus { outline: none; }
+
+@media (min-width: 900px) {
+  .desk {
+    grid-template-columns: 290px minmax(0, 1fr);
+    align-items: start;
+    padding-top: 28px;
+  }
+
+  .profile {
+    position: sticky;
+    top: calc(var(--menubar-h) + 28px);
+  }
+}
+
+/* ---------- Windows ---------- */
+
+.window {
+  background: var(--panel);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--win-shadow);
+  overflow: hidden;
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-bottom: 2px solid var(--ink);
+  /* thin lines across the bar, like an old window title */
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 3px, var(--line) 3px 4px) var(--well);
+}
+
+.titlebar img { width: 24px; height: 24px; image-rendering: pixelated; }
+
+.titlebar h2,
+.titlebar .title {
+  padding: 2px 8px;
+  background: var(--panel);
+  font: 400 15px/1.2 var(--font-pixel);
+}
+
+.titlebar .title { font-size: 12px; }
+
+.controls { display: flex; gap: 5px; margin-left: auto; }
+
+.controls i {
+  width: 14px;
+  height: 14px;
+  background: var(--panel);
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+}
+
+.window-body { padding: 20px; }
+
+@media (min-width: 640px) {
+  .window-body { padding: 24px 28px; }
+}
+
+/* ---------- Profile ---------- */
+
+/* Phones and tablets: avatar beside the name, the rest of the card full width below them. */
+.profile .window-body {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 12px 16px;
+  align-items: center;
+}
+
+.profile-text { display: contents; }
+
+.profile-text > :not(h1) { grid-column: 1 / -1; }
+
+.profile-text > p { margin: 0; }
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  padding: 7px;
+  background: var(--well);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  image-rendering: pixelated;
+}
+
+.profile h1 {
+  font: 400 clamp(20px, 5vw, 24px)/1.15 var(--font-pixel);
+  letter-spacing: -0.02em;
+}
+
+.role { color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+
+.focus {
+  justify-self: start;
+  padding: 2px 8px;
+  background: var(--go);
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  list-style: none;
+  font-size: 15px;
+}
+
+.profile-links a { display: inline-block; padding: 2px 0; }
+
+/* Desktop: one centred column in the sticky sidebar. */
+@media (min-width: 900px) {
+  .profile .window-body {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .avatar { width: 136px; height: 136px; margin-bottom: 4px; padding: 10px; }
+
+  .focus { justify-self: center; }
+
+  .profile-links { justify-content: center; margin-top: 4px; }
+}
+
+/* ---------- Sections ---------- */
+
+.prose { max-width: 68ch; }
+
+.prose h3,
+.entry-head h3,
+.project h3 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.prose h3 { margin: 22px 0 10px; }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.chips li {
+  padding: 3px 10px;
+  background: var(--well);
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  font-size: 14px;
+}
+
+.entries { list-style: none; display: grid; gap: 18px; }
+
+.entry + .entry { padding-top: 18px; border-top: 1px solid var(--line); }
+
+.entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  margin-bottom: 4px;
+}
+
+.when {
+  margin: 0;
+  color: var(--mute);
+  font: 400 13px/1.4 var(--font-mono);
+  white-space: nowrap;
+}
+
+.entry > p { color: var(--ink-2); }
+
+.projects { display: grid; gap: 16px; }
+
+.project {
+  padding: 18px 20px;
+  background: var(--well);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+}
+
+.tech {
+  color: var(--mute);
+  font: 400 13px/1.5 var(--font-mono);
+}
+
+.project ul { padding-left: 20px; margin: 0 0 0.75em; }
+.project ul:last-child { margin-bottom: 0; }
+.project li { margin-bottom: 4px; }
+.project li::marker { color: var(--ember); }
+
+.project-links { margin-top: 12px; font-weight: 500; }
+
+.contact-list { list-style: none; display: grid; gap: 10px; margin-top: 16px; }
+
+.contact-list li {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+}
+
+.label {
+  color: var(--mute);
+  font: 400 12px/1 var(--font-pixel);
+}
+
+.plain { color: var(--ink-2); }
+
+/* ---------- Footer ---------- */
+
+.footer {
+  max-width: 1120px;
+  margin: var(--gap) auto 32px;
+  padding: 0 var(--gutter);
+}
+
+.footer p {
+  margin: 0;
+  padding: 10px 14px;
+  background: var(--panel);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  color: var(--ink-2);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ---------- 404 page ---------- */
+
+.lost {
+  max-width: 560px;
+  margin: 12vh auto 0;
+  padding: 0 var(--gutter);
+}
+
+.lost .window-body { text-align: center; }
+.lost img { margin: 0 auto 16px; width: 96px; height: 96px; image-rendering: pixelated; }
+.lost h1 { font: 400 28px/1.2 var(--font-pixel); margin-bottom: 12px; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  margin-top: 8px;
+  padding: 0 16px;
+  background: var(--go);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover { color: var(--ink); background: var(--well); }
+
+/* ---------- Motion and print ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+@media print {
+  html { background: #fff; }
+  .menubar, .skip-link, .controls { display: none; }
+  .window { box-shadow: none; break-inside: avoid; }
+  .profile { position: static; }
+}
