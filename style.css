@@ -366,6 +366,13 @@ main:focus { outline: none; }
   border-radius: 4px;
 }
 
+/* Small phones: the window body and the project card both add padding.
+   Reduce both so more text fits on each line. */
+@media (max-width: 480px) {
+  .window-body { padding: 16px 12px; }
+  .project { padding: 14px 12px; }
+}
+
 .tech {
   color: var(--mute);
   font: 400 13px/1.5 var(--font-mono);
